@@ -59,7 +59,7 @@
                                     if (bad.length) { bad.forEach(x => x.setAttribute('aria-invalid', 'true')); bad[0].focus(); st.textContent = 'Vyplň prosím zvýrazněná pole.'; return; }
                                       const d = new FormData(f), ep = f.dataset.endpoint;
                                         if (!ep) {
-                                            location.href = `mailto:dominikdurcek@seznam.cz?subject=${encodeURIComponent(d.get('subject') + ' – ' + d.get('name'))}&body=${encodeURIComponent(d.get('msg') + '\n\n' + d.get('name') + ' <' + d.get('email') + '>')}`;
+                                            location.href = `mailto:dominikdurcek@seznam.cz?subject=${encodeURIComponent(d.get('subject') + ' – ' + d.get('name'))}&body=${encodeURIComponent(d.get('msg') + '\n\nRozpočet: ' + (d.get('budget') || 'neuveden') + '\n' + d.get('name') + ' <' + d.get('email') + '>')}`;
                                                 st.textContent = 'Otevírám e-mailového klienta…'; return;
                                                   }
                                                     st.textContent = 'Odesílám…';

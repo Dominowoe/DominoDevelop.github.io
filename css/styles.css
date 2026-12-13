@@ -197,3 +197,81 @@ footer{border-top:1px solid var(--line);padding:34px 0 26px}
 
                     /* Small phones: the eyebrow wraps to two lines, give it room */
                     @media(max-width:480px){.eyebrow{line-height:1.6}}
+/* Ceny u služeb (přidáno 2026-12-13, v duchu stávajícího designu) */
+.svc .card{display:flex;flex-direction:column}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.svc .card p:not(.price){margin-bottom:18px}
+.price span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.price b{font:700 1.12rem var(--hd);color:var(--acc2);white-space:nowrap;text-shadow:0 0 16px rgba(34,211,238,.35)}
+.price-note{font-size:.85rem;line-height:1.6;color:var(--mut)}
+.price-note b{color:var(--acc2)}
+[data-theme=light] .price b,[data-theme=light] .price-note b{text-shadow:none}
+
+/* ===== Ceník – studiová úroveň (2026-12-13) ===== */
+.pricing{position:relative}
+.pricing::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(720px 420px at 50% 18%,rgba(30,139,255,.14),transparent 65%)}
+.pricing-head{max-width:760px;margin:0 auto 44px;text-align:center}
+.pricing-head h2{font-size:clamp(2rem,4.6vw,3rem)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.trust li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font:600 .74rem var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.trust li::before{content:"✓ ";color:var(--acc2);font-weight:800}
+
+.plans{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;max-width:1080px;margin-inline:auto}
+.plan{display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:22px}
+.plan:hover{transform:translateY(-8px)}
+.plan::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(120,220,255,.13) 48%,transparent 64%);transform:translateX(-120%);transition:transform .9s ease}
+.plan:hover::after{transform:translateX(120%)}
+.plan-tag{font:700 .7rem var(--hd);letter-spacing:.26em;text-transform:uppercase;color:var(--acc2)}
+.plan h3{font-size:1.45rem;font-weight:700;margin:10px 0 8px}
+.plan-for{font-size:.88rem;line-height:1.6;color:var(--mut);min-height:2.9em}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin:22px 0 2px}
+.plan-price span{font-size:.8rem;color:var(--mut)}
+.plan-price b{font:800 clamp(1.9rem,3vw,2.4rem)/1 var(--hd);letter-spacing:-.02em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan-meta{font:600 .76rem var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.plan-list{display:grid;gap:11px;margin:22px 0 28px;font-size:.9rem}
+.plan-list li{position:relative;padding-left:28px;color:color-mix(in srgb,var(--txt) 88%,transparent)}
+.plan-list li::before{content:"✓";position:absolute;left:0;top:0;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:.62rem;font-weight:800;color:#04101f;background:linear-gradient(135deg,#22d3ee,#1e8bff);box-shadow:0 0 12px rgba(34,211,238,.45)}
+.plan-btn{justify-content:center;margin-top:auto;width:100%}
+.plan.featured{border-color:rgba(34,211,238,.65);background:linear-gradient(165deg,rgba(30,139,255,.3),rgba(4,16,34,.85) 58%);box-shadow:0 30px 80px -28px rgba(30,139,255,.75),inset 0 1px rgba(160,230,255,.18);transform:scale(1.035);z-index:1}
+.plan.featured:hover{transform:scale(1.035) translateY(-8px)}
+.plan-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:linear-gradient(90deg,#1e8bff,#22d3ee);color:#04101f;font:800 .7rem var(--hd);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(34,211,238,.8)}
+.pricing-note{max-width:760px;margin:30px auto 0;text-align:center;font-size:.88rem;color:var(--mut)}
+
+.addons{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1080px;margin:44px auto 0}
+.addon{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px}
+.addon .ico{margin:0;flex:none}
+.addon div{flex:1}.addon h3{font-size:1rem}.addon p{font-size:.84rem}
+.addon>b{font:700 1.02rem var(--hd);color:var(--acc2);white-space:nowrap;text-align:right}
+
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:44px auto 0;padding:0;list-style:none}
+.process li{display:flex;gap:14px;padding:20px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.process li>b{font:800 1.5rem/1 var(--hd);background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.process h3{font-size:.95rem;margin-bottom:4px}.process p{font-size:.82rem;line-height:1.55;color:var(--mut)}
+
+.pricing-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;max-width:1080px;margin:44px auto 0;padding:32px 34px;border-radius:22px;border-color:rgba(30,139,255,.6);background:linear-gradient(120deg,rgba(30,139,255,.26),rgba(4,16,34,.8) 65%)}
+.pricing-cta h3{font-size:1.35rem;margin-bottom:6px}.pricing-cta p{font-size:.92rem;max-width:520px}
+
+/* Postupný nástup karet ceníku */
+.js .plans .plan,.js .addons .addon,.js .process li{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.js .plans.in .plan,.js .addons.in .addon,.js .process.in li{opacity:1;transform:none}
+.js .plans.in .plan.featured{transform:scale(1.035)}
+.js .plans.in .plan:nth-child(2),.js .addons.in .addon:nth-child(2),.js .process.in li:nth-child(2){transition-delay:.1s}
+.js .plans.in .plan:nth-child(3),.js .addons.in .addon:nth-child(3),.js .process.in li:nth-child(3){transition-delay:.2s}
+.js .addons.in .addon:nth-child(4),.js .process.in li:nth-child(4){transition-delay:.3s}
+.js .plans.in .plan:hover{transform:translateY(-8px)}
+.js .plans.in .plan.featured:hover{transform:scale(1.035) translateY(-8px)}
+
+[data-theme=light] .plan.featured{background:linear-gradient(165deg,rgba(30,139,255,.16),rgba(255,255,255,.92) 58%)}
+[data-theme=light] .pricing-cta{background:linear-gradient(120deg,rgba(30,139,255,.14),rgba(255,255,255,.9) 65%)}
+[data-theme=light] .plan-list li{color:var(--txt)}
+
+@media(max-width:980px){
+  .plans{grid-template-columns:1fr;max-width:520px}
+  .plan.featured,.js .plans.in .plan.featured{transform:none;order:-1}
+  .plan.featured:hover,.js .plans.in .plan.featured:hover{transform:translateY(-8px)}
+  .plan-for{min-height:0}
+  .addons,.process{grid-template-columns:1fr;max-width:520px}
+  .pricing-cta{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){.plan{padding:28px 22px 24px}.addon{flex-wrap:wrap}.addon>b{width:100%;text-align:left;padding-left:60px}}
+@media(prefers-reduced-motion:reduce){.js .plans .plan,.js .addons .addon,.js .process li{opacity:1;transform:none}.plan::after{display:none}}
